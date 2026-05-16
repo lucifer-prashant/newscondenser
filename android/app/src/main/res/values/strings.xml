@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Condense</string>
+    <!-- Replace with the Web client ID from Firebase console (Authentication > Sign-in method > Google) -->
+    <string name="default_web_client_id" translatable="false">1027005526574-1umvu6tqji8mvq3rjhn5b8pdfjnb7l6k.apps.googleusercontent.com</string>
+    <!-- Backend URL from vercel prod deploy -->
+    <string name="backend_base_url" translatable="false">https://condense-backend.vercel.app</string>
+</resources>

@@ -1,0 +1,18 @@
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/*.iml
+android/app/google-services.json
+
+# Firebase
+.firebase/
+*.log
+
+# Node
+functions/node_modules/
+
+# OS
+.DS_Store

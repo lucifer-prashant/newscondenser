@@ -1,0 +1,28 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Per-user entries (pointers + personal metadata)
+    match /users/{uid}/entries/{entryId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.urlHash is string
+        && request.resource.data.url is string;
+    }
+
+    // Per-user rate-limit counter (function-managed but readable by user)
+    match /users/{uid}/quota/{day} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false; // only cloud function (admin SDK) writes
+    }
+
+    // Shared global summary cache — readable by any signed-in user,
+    // writable only by the cloud function (admin SDK bypasses rules).
+    match /summaries/{urlHash} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "condense-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": { "node": "20.x" },
+  "dependencies": {
+    "@mozilla/readability": "^0.5.0",
+    "@vercel/functions": "^1.5.0",
+    "firebase-admin": "^12.6.0",
+    "jsdom": "^25.0.0",
+    "openai": "^4.70.0"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/condense.js": { "maxDuration": 60 }
+  }
+}
